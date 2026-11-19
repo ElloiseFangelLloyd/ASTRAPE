@@ -1,0 +1,104 @@
+# configs/transport.toml
+#
+# Swarm experiment for electron transport data (./scripts/post.sh transport transport).
+# swarm = true: background field only, no space charge, no domain boundaries,
+# particle output only. Photoionisation, background ionisation, leader and
+# resampling must be off 
+
+[grid]
+grid_delta = 4.63e-5
+sizex = 344
+sizey = 344
+sizez = 344
+
+[simulation]
+end_time = 1.0e-08
+swarm = true
+
+[particles]
+max_electrons = 240000000
+
+[physics]
+n_amb = 2.5047e25
+background_field_x = 0.0
+background_field_y = 0.0
+background_field_z = -2.5047e+6     # 100 Td
+initial_energy_eV = 1.0
+ionisation_scheme = "Uniform"
+
+[dummy_ion]
+default_mass = 0.001
+default_charge = 1
+
+[gaussian]
+lambda = 0.2e-3
+density = 5.0e+18
+
+[background_ionisation]
+enabled = false
+back_density = 0.0
+
+[photoionisation]
+enabled = false
+ambient_pressure = 760.0
+quenching_pressure = 60.0
+
+[leader]
+leader_a = 4000.0
+leader_b = 0.01
+
+[runtime]
+leader = false
+resample = false
+chatty = false
+output_interval = 10
+
+[slurm]
+time = "48:00:00"
+nodes = 8
+ntasks_per_node = 8
+gpus_per_node = 8
+cpus_per_task = 7
+partition = "standard-g"
+job_name = "transport"
+account = "project_465002578"
+
+[atmosphere]
+gases = [
+    { name = "N2",  ratio = 0.00, type = 0, file = "N2.xsc"  },
+    { name = "O2",  ratio = 0.00, type = 1, file = "O2.xsc"  },
+    { name = "Ar",  ratio = 0.00, type = 2, file = "Ar.xsc"  },
+    { name = "H2",  ratio = 1.00, type = 3, file = "H2.xsc"  },
+    { name = "CO2", ratio = 0.00, type = 4, file = "CO2.xsc" },
+    { name = "H2O", ratio = 0.00, type = 5, file = "H2O.xsc" },
+    { name = "CH4", ratio = 0.00, type = 6, file = "CH4.xsc" },
+    { name = "CO",  ratio = 0.00, type = 7, file = "CO.xsc"  },
+    { name = "NH3", ratio = 0.00, type = 8, file = "NH3.xsc" }
+]
+
+[postprocessing]
+dpi = 400
+label_size = 20
+tick_size = 16
+length_unit = "mm"
+
+[postprocessing.transport]
+relax_fraction = 0.5     # discard the first half of the run as relaxation
+# t_min = 5.0e-9         # or give the window explicitly [s]
+# t_max = 1.0e-8
+n_blocks = 10
+
+[postprocessing.histograms]
+bins = 200
+log_y = true
+
+[postprocessing.scatter]
+figsize = [10, 14]
+marker_size = 0.2
+alpha = 0.4
+color = "navy"
+length_unit = "m"
+max_points = 5000000
+elev = 20
+azim = -55
+equal_aspect = true

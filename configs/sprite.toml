@@ -1,0 +1,128 @@
+# configs/sprite.toml
+
+[grid]
+grid_delta = 0.5
+sizex = 200
+sizey = 200
+sizez = 400
+
+[simulation]
+end_time = 1.0e-04
+
+[particles]
+max_electrons = 220000000
+
+[physics]
+n_amb = 1.61e21
+background_field_x = 0.0
+background_field_y = 0.0
+background_field_z = -330
+initial_energy_eV = 1.0
+ionisation_scheme = "Opal"
+
+[dummy_ion]
+default_mass = 0.001
+default_charge = 1
+
+[gaussian]
+lambda = 3.0
+density = 5.0e11
+
+[background_ionisation]
+enabled = true
+back_density = 0.0
+
+[photoionisation]
+enabled = true
+ambient_pressure = 0.05
+quenching_pressure = 60.0
+
+[leader]
+leader_a = 4000.0
+leader_b = 0.01
+
+[runtime]
+leader = false
+resample = false
+chatty = false
+output_interval = 10
+
+[slurm]
+time = "48:00:00"
+nodes = 16
+ntasks_per_node = 8
+gpus_per_node = 8
+cpus_per_task = 7
+partition = "standard-g"
+job_name = "sprite"
+account = "project_465002578"
+
+[atmosphere]
+gases = [
+    { name = "N2",  ratio = 0.80, type = 0, file = "N2.xsc"  },
+    { name = "O2",  ratio = 0.20, type = 1, file = "O2.xsc"  },
+    { name = "Ar",  ratio = 0.00, type = 2, file = "Ar.xsc"  },
+    { name = "H2",  ratio = 0.00, type = 3, file = "H2.xsc"  },
+    { name = "CO2", ratio = 0.00, type = 4, file = "CO2.xsc" },
+    { name = "H2O", ratio = 0.00, type = 5, file = "H2O.xsc" },
+    { name = "CH4", ratio = 0.00, type = 6, file = "CH4.xsc" },
+    { name = "CO",  ratio = 0.00, type = 7, file = "CO.xsc"  },
+    { name = "NH3", ratio = 0.00, type = 8, file = "NH3.xsc" },
+]
+
+[postprocessing]
+dpi = 400
+label_size = 20
+tick_size = 16
+length_unit = "m"          # used by every plot unless overridden
+
+[postprocessing.density_electron]
+cmap = "plasma"
+vmin = 5.0e8
+vmax = 5.0e12
+log = true
+mask_empty = false     
+figsize = [10, 15]
+label = "Number density [per m³]"
+
+[postprocessing.density_pos]
+cmap = "inferno"
+vmin = 1.0e8
+vmax = 1.0e12
+log = true
+mask_empty = false   
+
+[postprocessing.density_neg]
+cmap = "viridis"
+vmin = 1.0e8
+vmax = 1.0e12
+log = true
+mask_empty = false   
+
+[postprocessing.charge]
+cmap = "Spectral"
+vmin = -8.0e10
+vmax = 8.0e10
+symmetric = true
+label = "Space charge density [m$^{-3}$]"
+
+[postprocessing.efield]
+cmap = "plasma"
+vmin = 0
+vmax = 950
+label = "Electric field magnitude [V/m]"
+
+[postprocessing.histograms]
+bins = 200
+log_y = true
+
+[postprocessing.scatter]
+figsize = [10, 14]
+marker_size = 0.2
+alpha = 0.4
+color = "navy"
+length_unit = "m"
+max_points = 5000000
+elev = 20
+azim = -55
+equal_aspect = true

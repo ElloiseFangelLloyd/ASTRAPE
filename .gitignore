@@ -1,0 +1,17 @@
+build/
+.vscode/
+output/particle_data.txt
+condensed.txt
+performance.txt
+cs_info.txt
+latest_experiment/
+
+## Don't commit the output
+*.bin
+
+## Python produces lots of garbage
+*.py[cod]
+__pycache__/
+
+# Other garbage
+.fuse*

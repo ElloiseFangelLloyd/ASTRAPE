@@ -1,0 +1,6 @@
+# config_bench.txt
+BENCHMARKING = false
+IKUTA = false
+LUCAS = false
+NESS = false
+MODE = 0

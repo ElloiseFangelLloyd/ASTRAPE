@@ -1,0 +1,71 @@
+# configs/dry-air.toml
+
+[grid]
+grid_delta = 1.0e-5
+sizex = 256
+sizey = 256
+sizez = 1024
+
+[simulation]
+end_time = 1.0e-11
+
+[particles]
+max_electrons = 240000000
+
+[physics]
+n_amb = 2.547e25
+background_field_x = 0.0
+background_field_y = 0.0
+background_field_z = -3.6e+6
+initial_energy_eV = 1.0
+ionisation_scheme = "Uniform"
+
+[dummy_ion]
+default_mass = 0.001
+default_charge = 1
+
+[gaussian]
+lambda = 0.2e-3
+density = 1.0e20
+
+[background_ionisation]
+enabled = true
+back_density = 0.0
+
+[photoionisation]
+enabled = true
+ambient_pressure = 760.0
+quenching_pressure = 60.0
+
+[leader]
+leader_a = 4000.0
+leader_b = 0.01
+
+[runtime]
+leader = false
+resample = false
+chatty = false
+output_interval = 10
+
+[slurm]
+time = "00:10:00"
+nodes = 1
+ntasks_per_node = 8
+gpus_per_node = 8
+cpus_per_task = 7
+partition = "standard-g"
+job_name = "particles"
+account = "project_465002578"
+
+[atmosphere]
+gases = [
+    { name = "N2",  ratio = 0.80, type = 0, file = "N2.xsc"  },
+    { name = "O2",  ratio = 0.20, type = 1, file = "O2.xsc"  },
+    { name = "Ar",  ratio = 0.00, type = 2, file = "Ar.xsc"  },
+    { name = "H2",  ratio = 0.00, type = 3, file = "H2.xsc"  },
+    { name = "CO2", ratio = 0.00, type = 4, file = "CO2.xsc" },
+    { name = "H2O", ratio = 0.00, type = 5, file = "H2O.xsc" },
+    { name = "CH4", ratio = 0.00, type = 6, file = "CH4.xsc" },
+    { name = "CO",  ratio = 0.00, type = 7, file = "CO.xsc"  },
+    { name = "NH3", ratio = 0.00, type = 8, file = "NH3.xsc" }
+]
